@@ -18,3 +18,9 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:PU5JKEO34PC0v3Ha6ygo5SKrjX1BUO741sqxxxREK0U=}
+    token-expiration-millis: ${TOKEN_EXPIRATION_MILLIS:86400000}
+

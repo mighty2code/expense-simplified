@@ -1,9 +1,11 @@
 package com.finedev.expense_simplified.modules.auth.controllers;
 
 import com.finedev.expense_simplified.core.dto.ApiResponse;
-import com.finedev.expense_simplified.modules.auth.data.dtos.UserCreateRequest;
+import com.finedev.expense_simplified.modules.auth.data.dtos.UserLoginRequest;
+import com.finedev.expense_simplified.modules.auth.data.dtos.UserRegisterRequest;
 import com.finedev.expense_simplified.modules.auth.data.dtos.UserResponse;
 import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
+import com.finedev.expense_simplified.modules.auth.services.JwtService;
 import com.finedev.expense_simplified.modules.auth.services.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,26 +18,43 @@ import java.util.stream.Collectors;
 public class UserController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, JwtService jwtService) {
         this.userService = userService;
+        this.jwtService = jwtService;
     }
 
-    @PostMapping("/signup")
-    public ResponseEntity<ApiResponse<UserResponse>> createUser(@RequestBody UserCreateRequest request) {
-        UserEntity user = new UserEntity();
-        user.setUsername(request.getUsername());
-        user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword());
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<UserResponse>> login(@RequestBody UserLoginRequest request) {
+        UserEntity loggedInUser = userService.login(request);
+
+        final String token = jwtService.generateToken(loggedInUser);
+
+        UserResponse userResponse = UserResponse.fromEntity(loggedInUser, token);
         
-        UserEntity createdUser = userService.createUser(user);
-        UserResponse userResponse = UserResponse.fromEntity(createdUser);
+        return ResponseEntity.ok(ApiResponse.success(userResponse, "User logged in successfully"));
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<UserResponse>> register(@RequestBody UserRegisterRequest request) {
+        UserEntity user = new UserEntity();
+        user.setName(request.name());
+        user.setUsername(request.username());
+        user.setEmail(request.email());
+        user.setPassword(request.password());
+        
+        UserEntity createdUser = userService.register(user);
+
+        final String token = jwtService.generateToken(createdUser);
+
+        UserResponse userResponse = UserResponse.fromEntity(createdUser, token);
         
         return ResponseEntity.ok(ApiResponse.success(userResponse, "User created successfully"));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<UserResponse>> getUserById(@PathVariable Long id) {
+    @GetMapping("get-profile/{id}")
+    public ResponseEntity<ApiResponse<UserResponse>> getProfile(@PathVariable Long id) {
         return userService.getUserById(id)
                 .map(UserResponse::fromEntity)
                 .map(user -> ResponseEntity.ok(ApiResponse.success(user)))
