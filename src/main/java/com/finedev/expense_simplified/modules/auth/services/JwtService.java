@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
+import java.util.UUID;
 
 @Service
 public class JwtService {
@@ -40,8 +41,8 @@ public class JwtService {
                     .getPayload();
         }
 
-        public Long extractUserId(String token) {
-            return Long.parseLong(getClaims(token).getSubject());
+        public UUID extractUserId(String token) {
+            return UUID.fromString(getClaims(token).getSubject());
         }
 
         public String extractEmail(String token) {

@@ -1,5 +1,18 @@
 package com.finedev.expense_simplified.modules.auth.controllers;
 
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.finedev.expense_simplified.core.dto.ApiResponse;
 import com.finedev.expense_simplified.modules.auth.data.dtos.UserLoginRequest;
 import com.finedev.expense_simplified.modules.auth.data.dtos.UserRegisterRequest;
@@ -7,11 +20,6 @@ import com.finedev.expense_simplified.modules.auth.data.dtos.UserResponse;
 import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
 import com.finedev.expense_simplified.modules.auth.services.JwtService;
 import com.finedev.expense_simplified.modules.auth.services.UserService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/users")
@@ -54,7 +62,7 @@ public class UserController {
     }
 
     @GetMapping("get-profile/{id}")
-    public ResponseEntity<ApiResponse<UserResponse>> getProfile(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<UserResponse>> getProfile(@PathVariable UUID id) {
         return userService.getUserById(id)
                 .map(UserResponse::fromEntity)
                 .map(user -> ResponseEntity.ok(ApiResponse.success(user)))
@@ -70,7 +78,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteUser(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteUser(@PathVariable UUID id) {
         userService.deleteUser(id);
         return ResponseEntity.ok(ApiResponse.success(null, "User deleted successfully"));
     }

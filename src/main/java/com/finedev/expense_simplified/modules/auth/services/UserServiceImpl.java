@@ -1,13 +1,15 @@
 package com.finedev.expense_simplified.modules.auth.services;
 
-import com.finedev.expense_simplified.modules.auth.data.dtos.UserLoginRequest;
-import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
-import com.finedev.expense_simplified.modules.auth.data.repositories.UserRepository;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import java.util.List;
-import java.util.Optional;
+
+import com.finedev.expense_simplified.modules.auth.data.dtos.UserLoginRequest;
+import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
+import com.finedev.expense_simplified.modules.auth.data.repositories.UserRepository;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -56,7 +58,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Optional<UserEntity> getUserById(Long id) {
+    public Optional<UserEntity> getUserById(UUID id) {
         return userRepository.findById(id);
     }
 
@@ -71,7 +73,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void deleteUser(Long id) {
+    public void deleteUser(UUID id) {
         userRepository.deleteById(id);
     }
 }

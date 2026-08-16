@@ -1,22 +1,24 @@
 package com.finedev.expense_simplified.core.config;
 
-import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
-import com.finedev.expense_simplified.modules.auth.services.JwtService;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import java.io.IOException;
-import java.util.Collections;
-import java.util.Optional;
-
+import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
 import com.finedev.expense_simplified.modules.auth.data.repositories.UserRepository;
+import com.finedev.expense_simplified.modules.auth.services.JwtService;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -44,7 +46,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String token = authHeader.substring(7);
 
         if (jwtService.isTokenValid(token) && SecurityContextHolder.getContext().getAuthentication() == null) {
-            Long userId = jwtService.extractUserId(token);
+            UUID userId = jwtService.extractUserId(token);
             Optional<UserEntity> userOptional = userRepository.findById(userId);
 
             if (userOptional.isPresent()) {

@@ -1,5 +1,7 @@
 package com.finedev.expense_simplified.modules.auth.data.dtos;
 
+import java.util.UUID;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.finedev.expense_simplified.modules.auth.data.models.UserEntity;
 import lombok.Getter;
@@ -8,7 +10,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class UserResponse {
-    private Long id;
+    private UUID id;
     private String name;
     private String username;
     private String email;
