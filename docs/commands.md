@@ -6,3 +6,6 @@ cd server
 
 ### Option 2
 .\server\mvnw.cmd -f .\server\pom.xml spring-boot:run
+
+### Create Flutter Project
+flutter create --empty --org com.finedev expense_simplified
