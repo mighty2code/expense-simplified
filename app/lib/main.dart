@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:expense_simplified/app/app.dart';
+import 'package:expense_simplified/data/datasources/local/shared_prefs.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  // Initialise shared preferences once before the widget tree starts.
+  await SharedPrefs.init();
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
-  }
+  runApp(const App());
 }
