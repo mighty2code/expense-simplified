@@ -14,6 +14,7 @@ class RouteHelper {
   // Root Navigator
   // ─────────────────────────────────────────────
   static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
   static NavigatorState? get _nav => navigatorKey.currentState;
   static BuildContext? get context => navigatorKey.currentContext;

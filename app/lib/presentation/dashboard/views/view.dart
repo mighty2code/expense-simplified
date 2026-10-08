@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:expense_simplified/core/utils/extensions.dart';
 import 'package:expense_simplified/presentation/dashboard/bloc/bloc.dart';
 import 'package:expense_simplified/presentation/home/views/view.dart';
+import 'package:expense_simplified/presentation/expense/views/expense_list_screen.dart';
+import 'package:expense_simplified/core/widgets/glass_bottom_bar.dart';
 
-// ─── Placeholder screens for other tabs ───────────────────────────────────────
-
-class _TransactionsScreen extends StatelessWidget {
-  const _TransactionsScreen();
-  @override
-  Widget build(BuildContext context) => const _EmptyTabScreen(label: 'Transactions');
-}
-
+// Placeholder screens for unbuilt tabs
 class _AnalyticsScreen extends StatelessWidget {
   const _AnalyticsScreen();
   @override
@@ -57,16 +51,16 @@ class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   static const List<_NavItem> _navItems = [
-    _NavItem(icon: Icons.home_rounded, label: 'Home'),
-    _NavItem(icon: Icons.receipt_long_rounded, label: 'Transactions'),
-    _NavItem(icon: Icons.pie_chart_rounded, label: 'Analytics'),
-    _NavItem(icon: Icons.account_balance_wallet_rounded, label: 'Budget'),
-    _NavItem(icon: Icons.person_rounded, label: 'Profile'),
+    _NavItem(icon: Icon(Icons.home_rounded), label: 'Home'),
+    _NavItem(icon: Icon(Icons.receipt_long_rounded), label: 'Transactions'),
+    _NavItem(icon: Icon(Icons.pie_chart_rounded), label: 'Analytics'),
+    _NavItem(icon: Icon(Icons.account_balance_wallet_rounded), label: 'Budget'),
+    _NavItem(icon: Icon(Icons.person_rounded), label: 'Profile'),
   ];
 
   static const List<Widget> _screens = [
     HomeScreen(),
-    _TransactionsScreen(),
+    ExpenseListScreen(),
     _AnalyticsScreen(),
     _BudgetScreen(),
     _ProfileScreen(),
@@ -79,13 +73,15 @@ class DashboardScreen extends StatelessWidget {
       child: BlocBuilder<DashboardBloc, DashboardState>(
         builder: (context, state) {
           return Scaffold(
+            extendBody: true, // Allow body to extend behind the bottom bar for glass effect
             body: IndexedStack(
               index: state.selectedIndex,
               children: _screens,
             ),
-            bottomNavigationBar: _AppBottomNavBar(
+            bottomNavigationBar: GlassBottomNavigation(
               selectedIndex: state.selectedIndex,
-              items: _navItems,
+              icons: _navItems.map((e) => e.icon).toList(),
+              iconNames: _navItems.map((e) => e.label).toList(),
               onTap: (i) =>
                   context.read<DashboardBloc>().add(DashboardTabChanged(i)),
             ),
@@ -99,40 +95,8 @@ class DashboardScreen extends StatelessWidget {
 // ─── Bottom Nav Bar ───────────────────────────────────────────────────────────
 
 class _NavItem {
-  final IconData icon;
+  final Widget icon;
   final String label;
   const _NavItem({required this.icon, required this.label});
 }
 
-class _AppBottomNavBar extends StatelessWidget {
-  final int selectedIndex;
-  final List<_NavItem> items;
-  final ValueChanged<int> onTap;
-
-  const _AppBottomNavBar({
-    required this.selectedIndex,
-    required this.items,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return NavigationBar(
-      selectedIndex: selectedIndex,
-      onDestinationSelected: onTap,
-      backgroundColor: theme.colorScheme.surface,
-      indicatorColor: theme.colorScheme.primary.op(0.15),
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      animationDuration: const Duration(milliseconds: 400),
-      destinations: items.map((item) {
-        return NavigationDestination(
-          icon: Icon(item.icon, color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
-          selectedIcon: Icon(item.icon, color: theme.colorScheme.primary),
-          label: item.label,
-        );
-      }).toList(),
-    );
-  }
-}

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:expense_simplified/core/widgets/app_scaffold.dart';
+import 'package:expense_simplified/core/widgets/custom_app_bar.dart';
 import 'package:expense_simplified/presentation/home/bloc/bloc.dart';
 
 /// Home screen — currently empty, ready for development.
@@ -21,21 +23,11 @@ class _HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(
-          'Home',
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-      ),
-      body: const SizedBox.expand(),
+    return const AppScaffold(
+      appBar: CustomAppBar(title: 'Home', showBack: false),
+      body: SizedBox.expand(),
       // ↑ Empty for now — add widgets as features are built
     );
   }
 }
+

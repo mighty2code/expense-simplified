@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:expense_simplified/core/api/api_client.dart';
 import 'package:expense_simplified/core/api/api_constants.dart';
 import 'package:expense_simplified/core/api/rest_client/rest_client.dart';
 import 'package:expense_simplified/core/api/statuses/failure.dart';
@@ -13,7 +14,7 @@ class AuthRepositoryImpl implements AuthRepository {
   final RestClient _restClient;
 
   AuthRepositoryImpl({RestClient? restClient})
-      : _restClient = restClient ?? RestClient(baseUrl: ApiConstants.baseUrl);
+      : _restClient = restClient ?? ApiClient.instance;
 
   @override
   Future<Either<Failure, ApiResponse<UserResponse>>> login(UserLoginRequest request) {

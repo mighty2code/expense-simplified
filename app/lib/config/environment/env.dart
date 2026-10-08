@@ -17,7 +17,7 @@ class Env {
   static Env _current = const Env(
     environmentType: EnvironmentType.dev,
     appTitle: 'Expense Simplified Dev',
-    baseUrl: 'http://10.0.2.2:8080', // 10.0.2.2 for Android emulator; change to localhost for Desktop/Web/iOS
+    baseUrl: 'http://192.168.43.31:8080', // 10.0.2.2 for Android emulator; change to localhost for Desktop/Web/iOS
     enableLogging: true,
   );
 
