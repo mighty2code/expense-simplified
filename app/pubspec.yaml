@@ -1,0 +1,48 @@
+name: expense_simplified
+description: "Expense Simplified - A modern, clean expense tracking application."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+
+  # UI & Styling
+  flutter_screenutil: ^5.9.3
+  cupertino_icons: ^1.0.8
+  glassmorphism: ^3.0.0
+  liquid_glass_renderer: ^0.2.0-dev.4
+  fl_chart: ^1.1.1
+
+  # Networking
+  dio: ^5.9.0
+  dartz: ^0.10.1
+
+  # Local Persistence
+  shared_preferences: ^2.5.3
+
+  # Utilities
+  intl: ^0.20.2
+  table_calendar: ^3.2.1
+  device_info_plus: ^13.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/gifs/
+    - assets/lang/

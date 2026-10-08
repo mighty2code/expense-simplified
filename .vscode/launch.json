@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Flutter App",
+            "cwd": "app",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "Flutter App (Profile Mode)",
+            "cwd": "app",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "Flutter App (Release Mode)",
+            "cwd": "app",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "program": "lib/main.dart"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot: ExpenseSimplifiedApplication",
+            "request": "launch",
+            "mainClass": "com.finedev.expense_simplified.ExpenseSimplifiedApplication",
+            "projectName": "expense_simplified",
+            "cwd": "${workspaceFolder}/server"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Flutter App + Spring Boot",
+            "configurations": [
+                "Spring Boot: ExpenseSimplifiedApplication",
+                "Flutter App"
+            ]
+        }
+    ]
+}
