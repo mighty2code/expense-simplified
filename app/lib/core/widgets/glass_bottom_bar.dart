@@ -9,7 +9,7 @@ import 'package:expense_simplified/core/utils/extensions.dart';
 import 'package:expense_simplified/core/utils/ui_utils.dart';
 
 class GlassBottomNavigation extends StatefulWidget {
-  final List<String> icons;
+  final List<Widget> icons;
   final List<String> iconNames;
   final int selectedIndex;
   final Function(int) onTap;
@@ -48,10 +48,10 @@ class _GlassBottomNavigationState extends State<GlassBottomNavigation> {
     return Container(
       // key: _glassContainerKey,
       margin: EdgeInsets.symmetric(horizontal: Dimensions.w(10), vertical: 10.h),
-      child: LiquidGlass.withOwnLayer(
+      child: LiquidGlass(
         glassContainsChild: false,
-        settings: const LiquidGlassSettings(saturation: 1.05),
-        shape: LiquidRoundedSuperellipse(borderRadius: 30.r),
+        settings: LiquidGlassSettings(saturation: 1.05),
+        shape: LiquidRoundedSuperellipse(borderRadius: Radius.circular(30.r)),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(30.r),
           child: GlassmorphicContainer(
@@ -85,10 +85,10 @@ class _GlassBottomNavigationState extends State<GlassBottomNavigation> {
                     feedback:
                         // true //glassHeight == null || glassHeight > 0
                         // ? 
-                        LiquidGlass.withOwnLayer(
-                            settings: const LiquidGlassSettings(saturation: 1.3, lightIntensity: 10),
+                        LiquidGlass(
+                            settings: LiquidGlassSettings(saturation: 1.3, lightIntensity: 10),
                             glassContainsChild: false,
-                            shape: LiquidRoundedSuperellipse(borderRadius: 30.r),
+                            shape: LiquidRoundedSuperellipse(borderRadius: Radius.circular(30.r)),
                             child: Container(
                               width: 78.w,
                               height: 75.h,
@@ -112,9 +112,9 @@ class _GlassBottomNavigationState extends State<GlassBottomNavigation> {
                           behavior: HitTestBehavior.translucent,
                           onTap: () => widget.onTap(index),
                           child: isSelected
-                              ? LiquidGlass.withOwnLayer(
+                              ? LiquidGlass(
                                   glassContainsChild: false,
-                                  shape: LiquidRoundedSuperellipse(borderRadius: 30.r),
+                                  shape: LiquidRoundedSuperellipse(borderRadius: Radius.circular(30.r)),
                                   child: BottomBarItem(isSelected: isSelected, icon: widget.icons[index], iconName: widget.iconNames[index]),
                                 ).isIncluded(isImpellerSupportedDevice)
                               : BottomBarItem(isSelected: isSelected, icon: widget.icons[index], iconName: widget.iconNames[index]),
@@ -137,7 +137,7 @@ class BottomBarItem extends StatefulWidget {
   const BottomBarItem({super.key, required this.isSelected, required this.icon, required this.iconName});
 
   final bool isSelected;
-  final String icon;
+  final Widget icon;
   final String iconName;
 
   @override
@@ -193,19 +193,23 @@ class _BottomBarItemState extends State<BottomBarItem> {
                   if (isSelected)
                     Transform.scale(
                       scale: 1.04,
-                      child: Image.asset(
-                        widget.icon,
-                        color: theme.colorScheme.surface.op(0.5), // border color
-                        colorBlendMode: BlendMode.modulate,
+                      child: IconTheme(
+                        data: IconThemeData(
+                          color: theme.colorScheme.surface.op(0.5),
+                          size: Dimensions.w(22),
+                        ),
+                        child: widget.icon,
                       ),
                     ),
-                  // Main image
-                  Image.asset(
-                    widget.icon,
-                    width: Dimensions.w(22),
-                    color: isSelected ? (theme.colorScheme.primary) : theme.colorScheme.onSurface.withValues(alpha: 0.7),
-
-                    colorBlendMode: BlendMode.modulate,
+                  // Main icon widget
+                  IconTheme(
+                    data: IconThemeData(
+                      color: isSelected
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                      size: Dimensions.w(22),
+                    ),
+                    child: widget.icon,
                   ),
                 ],
               ),
