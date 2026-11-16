@@ -45,20 +45,25 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         final String token = authHeader.substring(7);
 
-        if (jwtService.isTokenValid(token) && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UUID userId = jwtService.extractUserId(token);
-            Optional<UserEntity> userOptional = userRepository.findById(userId);
+        try {
+            if (jwtService.isTokenValid(token) && SecurityContextHolder.getContext().getAuthentication() == null) {
+                UUID userId = jwtService.extractUserId(token);
+                Optional<UserEntity> userOptional = userRepository.findById(userId);
 
-            if (userOptional.isPresent()) {
-                UserEntity user = userOptional.get();
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        user,
-                        null,
-                        Collections.emptyList()
-                );
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+                if (userOptional.isPresent()) {
+                    UserEntity user = userOptional.get();
+                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                            user,
+                            null,
+                            Collections.emptyList()
+                    );
+                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                }
             }
+        } catch (Exception e) {
+            // Clear context and proceed if token is malformed or invalid
+            SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);
